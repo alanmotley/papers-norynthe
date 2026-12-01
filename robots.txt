@@ -1,6 +1,3 @@
-User-agent: ClaudeBot
-Disallow: /
-
 User-agent: Claude-SearchBot
 Allow: /
 

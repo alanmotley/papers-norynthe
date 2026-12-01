@@ -43,7 +43,7 @@ def build_html(data):
     page = TEMPLATE.read_text()
     graph = json.loads(re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', page, re.S)[1])
     old_url = 'https://papers.norynthe.com/methods/ai-assurance-method-v0-1/'
-    old_title = 'Norynthe AI Assurance Method v0.1'
+    old_title = 'Norynthe AI Assurance Method'
     # Replace only the shell metadata before inserting M-002's own content.
     page = page.replace(old_url, meta['canonicalUrl']).replace(old_title, html.escape(meta['title']))
     page = page.replace('A preliminary institutional method for evidence-bound evaluation of AI systems.', html.escape(meta['subtitle']))
@@ -51,13 +51,12 @@ def build_html(data):
     page = page.replace('July 30, 2026', meta['displayDate']).replace('2026-07-30', meta['datePublished'])
     page = page.replace('The Norynthe Papers - AI Assurance Method', 'The Norynthe Papers')
     page = page.replace('Skip to method', 'Skip to framework').replace('Method contents', 'Framework contents')
-    page = replace(r'\s*<meta name="citation_pdf_url"[^>]+>', '', page)
-    # A month is the source's full date precision; do not invent an issue day.
-    page = replace(r'\s*<meta property="article:published_time"[^>]+>', '', page)
+    page = re.sub(r'<meta name="citation_pdf_url" content="[^"]+">',
+                  f'<meta name="citation_pdf_url" content="{meta["pdfUrl"]}">', page, count=1)
     page = replace(r'<a\s+class="reader-download".*?</a>',
-                   '<a class="reader-download" href="/methods/ai-assurance-method-v0-1/">Method v0.1</a>', page)
+                   f'<a class="reader-download" href="{meta["downloadPath"]}" download aria-label="Download {html.escape(meta["title"])} as a PDF">Download PDF</a>', page)
     page = replace(r'<a\s+href="[^"]+"\s+download.*?>PDF</a>',
-                   '<a href="/methods/ai-assurance-method-v0-1/">Method v0.1</a>', page)
+                   f'<a href="{meta["downloadPath"]}" download>PDF</a>', page)
     graph = json.loads(json.dumps(graph).replace(old_url, meta['canonicalUrl']).replace(old_title, meta['title']))
     article = next(x for x in graph['@graph'] if x['@type'] == 'ScholarlyArticle')
     article.update(alternativeHeadline=meta['subtitle'], description=re.sub(r'\*\*', '', data['abstract'][0]),
