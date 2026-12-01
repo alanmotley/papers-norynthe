@@ -21,10 +21,12 @@ No framework or build service is required for deployment.
 - `/` — publication archive homepage
 - `/volume-i/` — semantic online edition of Volume I
 - `/volume-ii/` — semantic online edition of Volume II
+- `/volume-iii/` — semantic online edition of Volume III
 - `/methods/ai-assurance-method-v0-1/` — Norynthe AI Assurance Method
 - `/methods/assurance-record-v0-1/` — The Norynthe Assurance Record (M-002, HTML)
 - `/downloads/the-norynthe-papers-volume-i.pdf` — stable canonical Volume I PDF
 - `/downloads/the-norynthe-papers-volume-ii.pdf` — stable canonical Volume II PDF
+- `/downloads/the-norynthe-papers-volume-iii.pdf` — stable canonical Volume III PDF
 - `/downloads/norynthe-ai-assurance-method-v0-1.pdf` — stable canonical PDF method URL
 
 User-facing PDF actions route through the Pulse worker so a download is
